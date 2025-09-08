@@ -1,0 +1,12 @@
+level1,level2,level3,level4,value
+Root,,,,"Root data"
+,Branch1,,,"Branch1 data"
+,,SubBranch1,,"SubBranch1 data"
+,,,Leaf1,"Leaf1 data"
+,,,Leaf2,"Leaf2 data"
+,,SubBranch2,,"SubBranch2 data"
+,,,Leaf3,"Leaf3 data"
+,Branch2,,,"Branch2 data"
+,,SubBranch3,,"SubBranch3 data"
+,,,Leaf4,"Leaf4 data"
+

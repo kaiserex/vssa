@@ -1,0 +1,50 @@
+Programavimo užduotis
+
+Padaryti komandinės eilutės programą ftree.py, naudojant Python programavimo kalbą, kuri nuskaitytų lentelę CSV formatu, kurioje pateikta medžio pavidalo duomenų struktūra ir išvestų lentelę ASCII formatu, pridedant nodes stulpelį, kuriame suskaičiuota kiekvienos medžio šakos atšakų skaičius, atšakų skaičius medžio viršūnėms neskaičiuojamas.
+
+Komandinės eilutės argumento -d pagalba, nurodomi stulpeliai formuojantys medžio struktūrą. Lentelė gali būti pateikta su bet kokiais stulpelių pavadinimais, tačiau galima daryti prielaidą, kad stulpelių pavadinimai bus užrašyti mažosiomis lotyniškomis raidėmis ir stulpelis pavadinimu nodes nebus pateiktas įvesties duomenyse.
+
+Įvesties duomenų faile medžio struktūra formuojama iš -d argumentu perduotų stulpelių, stulpelių pavadinimai atskirti kableliu. -d argumentu perduoti stulpeliai nurodo medžio hierarchijos lygmenis, pirmas stulpelis nurodo pirmą medžio hierarchijos lygmenį, o paskutinis nurodo paskutinį lygmenį, medžio viršūnes. Iš -d argumentų perduotų stulpelių pavadinimų, duomenyse gali būti užpildytas tik vienas stulpelis. Užpildytasis stulpelis nurodo hierarchijos lygmenį.
+
+ Įvesties lentelės pavyzdys data1.csv:
+
+ database,table,column,type,title
+
+DB,,,,Database name
+,TBL,,Table name,
+,,COL1,integer,Column 1
+,,COL2,string,Column 2
+ 
+Komandos pavyzdys:
+
+ python ftree.py data1.csv -d database,table,column
+
+Išvesties lentelės pavyzdys:
+
+database | table | column | type       | title         | nodes
+DB       |       |        |            | Database name | 1
+         | TBL   |        | Table name |               | 2
+         |       | COL1   | integer    | Column 1      |
+         |       | COL2   | string     | Column 2      |
+Dar vienas pavyzdys.
+
+ Įvesties failas data2.csv:
+
+ a,b,c
+
+1,,i
+,1.1,x
+,1.2,y
+2,,j
+,2.1,z
+Komandos pavyzdys:
+
+python ftree.py data2.csv -d a,b
+Išvesties lentelės pavyzdys:
+
+a | b   | c  | nodes
+1 |     | i  | 2
+  | 1.1 | x  |
+  | 1.2 | y  |
+2 |     | j  | 1
+  | 2.1 | z  |
